@@ -8,6 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@500;900&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
+  
+  .summary {
+  font-family: "Cormorant Garamond", serif;
+  }
   <style>
     :root {
       --ink: #02030a;
@@ -333,6 +337,9 @@
     .day {
       font-family: var(--cinzel);
     }
+    .summary {
+      font-family: "Cormorant Garamond", serif;
+    }
   </style>
 </head>
 
@@ -486,7 +493,7 @@
 
     if (current < 0) {
       summary.textContent =
-        `The first letter opens ${pretty(start)} in Ulaanbaatar.`;
+        `The first letter opens ${pretty(start)}.`;
     } else {
       summary.textContent =
         `${unlocked + 1} of 45 little moments are open.`;
