@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Until Our Special Day</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #02030a;
+      --white: #fbfbfd;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --mono: "DM Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--ink);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--white);
+      background: var(--ink);
+      font-family: var(--mono);
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      height: max(1350px, calc(390px + 63vw));
+      min-height: 1350px;
+      background:
+        radial-gradient(
+          ellipse at 8% 4%,
+          #173370 0%,
+          #0b1b4b 28%,
+          #050b24 51%,
+          #010207 80%
+        );
+    }
+
+    .stars,
+    .stars-two {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .stars {
+      opacity: .78;
+      background-image:
+        radial-gradient(circle, #fff 0 1px, transparent 1.5px),
+        radial-gradient(circle, #accaff 0 1px, transparent 1.6px);
+      background-size: 71px 89px, 113px 127px;
+      background-position: 6px 10px, 35px 49px;
+      mask-image: linear-gradient(
+        105deg,
+        #000 5%,
+        rgba(0, 0, 0, .5) 55%,
+        transparent 94%
+      );
+    }
+
+    .stars-two {
+      opacity: .4;
+      background-image: radial-gradient(circle, #fff 0 1px, transparent 1.6px);
+      background-size: 180px 165px;
+      mask-image: linear-gradient(105deg, #000, transparent 82%);
+    }
+
+    .hero-copy {
+      position: absolute;
+      z-index: 5;
+      top: 118px;
+      left: 50%;
+      width: min(94%, 1000px);
+      transform: translateX(-50%);
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .2em;
+    }
+
+    h1,
+    h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+    }
+
+    h1 {
+      margin: 22px 0 13px;
+      font-size: clamp(50px, 7vw, 102px);
+      line-height: .83;
+      letter-spacing: -.052em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: rgba(255, 255, 255, .72);
+      font-family: var(--serif);
+      font-size: clamp(18px, 1.9vw, 27px);
+    }
+
+    .star {
+      display: block;
+      margin-top: 31px;
+      font-size: 20px;
+    }
+
+    /* Your PNG images: no filters, no altered opacity, no distortion. */
+    .moon {
+      position: absolute;
+      z-index: 1;
+      top: 390px;
+      left: 0;
+      width: 100%;
+    }
+
+    .moon img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .cloud-image {
+      position: absolute;
+      z-index: 3;
+      display: block;
+      height: auto;
+      pointer-events: none;
+    }
+
+    .upper-cloud-image {
+      top: 258px;
+      left: -4%;
+      width: 54%;
+    }
+
+    .lower-cloud-image {
+      top: calc(390px + 39vw);
+      left: -2%;
+      width: 104%;
+    }
+
+    .open-link {
+      position: absolute;
+      z-index: 6;
+      right: clamp(21px, 4vw, 58px);
+      bottom: 30px;
+      color: rgba(255, 255, 255, .82);
+      font-size: 9px;
+      letter-spacing: .13em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .open-link span {
+      display: block;
+      margin-top: 6px;
+      text-align: right;
+      font-size: 18px;
+    }
+
+    .letters {
+      min-height: 100vh;
+      padding: 110px max(20px, 7vw);
+      background:
+        radial-gradient(circle at 10% 0%, #10265b, transparent 35%),
+        #04050c;
+    }
+
+    .intro {
+      max-width: 650px;
+      margin: 0 auto 55px;
+      text-align: center;
+    }
+
+    h2 {
+      margin: 15px 0 12px;
+      font-size: clamp(45px, 6vw, 75px);
+      line-height: .9;
+      letter-spacing: -.045em;
+    }
+
+    .summary {
+      margin: 0;
+      color: rgba(255, 255, 255, .68);
+      font-family: var(--serif);
+      font-size: 20px;
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 9px;
+      max-width: 980px;
+      margin: auto;
+    }
+
+    .day {
+      aspect-ratio: 1;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      color: #fff;
+      background: rgba(255, 255, 255, .035);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .day:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    .day:not(:disabled):hover {
+      background: rgba(255, 255, 255, .12);
+      transform: translateY(-3px);
+    }
+
+    .number {
+      display: block;
+      font-family: var(--serif);
+      font-size: clamp(24px, 3.3vw, 45px);
+      line-height: .75;
+    }
+
+    .date {
+      display: block;
+      margin-top: 11px;
+      font-size: 8px;
+      letter-spacing: .08em;
+      opacity: .72;
+    }
+
+    dialog {
+      width: min(92vw, 570px);
+      padding: 55px;
+      border: 1px solid rgba(255, 255, 255, .28);
+      color: #fff;
+      background:
+        radial-gradient(circle at 12% 0%, #1b397b, transparent 48%),
+        #080a15;
+      text-align: center;
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, .68);
+      backdrop-filter: blur(8px);
+    }
+
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      border: 0;
+      color: #fff;
+      background: transparent;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    .dialog-message {
+      font-family: var(--serif);
+      font-size: 30px;
+      line-height: 1.17;
+    }
+
+    @media (max-width: 650px) {
+      .hero {
+        height: max(950px, calc(250px + 63vw));
+        min-height: 950px;
+      }
+
+      .hero-copy {
+        top: 100px;
+      }
+
+      .moon {
+        top: 330px;
+        left: -17.5%;
+        width: 135%;
+      }
+
+      .upper-cloud-image {
+        top: 245px;
+        left: -16%;
+        width: 82%;
+      }
+
+      .lower-cloud-image {
+        top: calc(330px + 53vw);
+        left: -22%;
+        width: 145%;
+      }
+
+      .days-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    :root {
+      --playfair: "Playfair Display", serif;
+      --cinzel: "Cinzel", serif;
+    }
+
+    h1 {
+      font-family: var(--playfair);
+      font-weight: 900;
+    }
+
+    .subtitle,
+    h2 {
+      font-family: var(--playfair);
+      font-weight: 500;
+    }
+
+    .eyebrow,
+    .open-link,
+    .number,
+    .date,
+    .day {
+      font-family: var(--cinzel);
+    }
+  </style>
+</head>
+
+<body>
+  <section class="hero">
+    <div class="stars"></div>
+    <div class="stars-two"></div>
+
+    <div class="hero-copy">
+      <p class="eyebrow" id="hero-day">DAY 01</p>
+      <h1>UNTIL OUR SPECIAL DAY.</h1>
+      <p class="subtitle">A little universe , just for you</p>
+      <span class="star">✦</span>
+    </div>
+
+    <img class="cloud-image upper-cloud-image" src="./little cloud.png" alt="">
+
+    <div class="moon">
+      <img src="./moon.png" alt="Moon">
+    </div>
+
+    <img class="cloud-image lower-cloud-image" src="./big cloud.png" alt="">
+
+    <a class="open-link" href="#letters">
+      open the little universe
+      <span>↓</span>
+    </a>
+  </section>
+
+  <section class="letters" id="letters">
+    <div class="intro">
+      <p class="eyebrow">45 LITTLE MOMENTS</p>
+      <h2>One day at a time.</h2>
+      <p class="summary" id="summary"></p>
+    </div>
+
+    <div class="days-grid" id="days-grid"></div>
+  </section>
+
+  <dialog id="letter">
+    <button class="close" onclick="letter.close()">×</button>
+    <p class="eyebrow" id="letter-day"></p>
+    <span class="star">✦</span>
+    <h2 id="letter-title"></h2>
+    <p class="dialog-message" id="letter-message"></p>
+  </dialog>
+
+  <script>
+    const finalDate = { year: 2027, month: 1, day: 15 };
+    const totalDays = 45;
+    const zone = "Asia/Ulaanbaatar";
+
+    const notes = [
+      "The beginning of a little universe made just for you.",
+      "Today, I hope something small makes you smile.",
+      "You make ordinary days feel quietly extraordinary.",
+      "A tiny reminder: you are deeply loved.",
+      "Somehow, every road feels better with you on it.",
+      "Keep this moment. It belongs only to us.",
+      "The sky looks softer when I think of you.",
+      "You are one of my favourite places to return to.",
+      "There is so much beauty ahead of us.",
+      "A love note, arriving right on time.",
+      "Thank you for being exactly who you are.",
+      "I hope you feel held by this little thought today.",
+      "Even the longest wait has an end when it leads to you.",
+      "You are a wish I am grateful came true.",
+      "Another day closer to our special one.",
+      "You deserve soft mornings and certain love.",
+      "I choose you in all the small, unseen ways.",
+      "The moon has nothing on the way you light up a room.",
+      "I am saving a thousand little moments for you.",
+      "Wherever today takes you, my heart is beside you.",
+      "You make the future feel like something to look forward to.",
+      "A pause in the day, just to say: I adore you.",
+      "Our story is my favourite one to keep writing.",
+      "I hope today treats you as gently as you treat my heart.",
+      "Halfway there, and I would wait it all again for you.",
+      "Every day with you has its own kind of magic.",
+      "There is no one else I would rather share this countdown with.",
+      "You are my calm in a very loud world.",
+      "The best part of my day is always finding my way back to you.",
+      "You make even time feel romantic.",
+      "I love the life we are slowly building together.",
+      "The stars can keep their secrets; mine is that I love you.",
+      "You are the sweetest thought in every crowded day.",
+      "Soon, this wait will become a memory we smile about.",
+      "The closer we get, the more my heart glows.",
+      "Thank you for making love feel like home.",
+      "A small note for the person who makes everything brighter.",
+      "I cannot wait to make another beautiful memory with you.",
+      "You are worth every single day of the wait.",
+      "Just a few more sunrises until our special day.",
+      "I hope you know how treasured you are.",
+      "The universe feels kinder with you in it.",
+      "Tomorrow is almost here—and so is our celebration.",
+      "One last sleep before the day I have been waiting for.",
+      "Happy special day. My favourite adventure is us."
+    ];
+
+    function stamp(date) {
+      return Date.UTC(date.year, date.month - 1, date.day);
+    }
+
+    function plus(date, days) {
+      const result = new Date(stamp(date) + days * 86400000);
+
+      return {
+        year: result.getUTCFullYear(),
+        month: result.getUTCMonth() + 1,
+        day: result.getUTCDate()
+      };
+    }
+
+    function pretty(date) {
+      return new Intl.DateTimeFormat("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        timeZone: "UTC"
+      }).format(new Date(stamp(date)));
+    }
+
+    const start = plus(finalDate, -44);
+
+    const dateParts = Object.fromEntries(
+      new Intl.DateTimeFormat("en-CA", {
+        timeZone: zone,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      })
+        .formatToParts(new Date())
+        .filter(part => part.type !== "literal")
+        .map(part => [part.type, Number(part.value)])
+    );
+
+    const today = {
+      year: dateParts.year,
+      month: dateParts.month,
+      day: dateParts.day
+    };
+
+    const current = Math.floor((stamp(today) - stamp(start)) / 86400000);
+    const unlocked = Math.min(44, current);
+
+    const summary = document.getElementById("summary");
+    const heroDay = document.getElementById("hero-day");
+    const daysGrid = document.getElementById("days-grid");
+    const letter = document.getElementById("letter");
+
+    if (current < 0) {
+      summary.textContent =
+        `The first letter opens ${pretty(start)} in Ulaanbaatar.`;
+    } else {
+      summary.textContent =
+        `${unlocked + 1} of 45 little moments are open.`;
+
+      heroDay.textContent =
+        `DAY ${String(Math.min(current + 1, 45)).padStart(2, "0")}`;
+    }
+
+    for (let index = 0; index < 45; index++) {
+      const date = plus(start, index);
+      const isOpen = index <= unlocked;
+
+      const button = document.createElement("button");
+      button.className = "day";
+      button.disabled = !isOpen;
+
+      button.innerHTML = `
+        <span class="number">
+          ${isOpen ? String(index + 1).padStart(2, "0") : "✦"}
+        </span>
+        <span class="date">
+          ${isOpen ? pretty(date) : "locked"}
+        </span>
+      `;
+
+      if (isOpen) {
+        button.onclick = () => {
+          document.getElementById("letter-day").textContent =
+            index === 44
+              ? "OUR SPECIAL DAY"
+              : `DAY ${String(index + 1).padStart(2, "0")}`;
+
+          document.getElementById("letter-title").textContent =
+            index === 44 ? "For us" : "A little note";
+
+          document.getElementById("letter-message").textContent =
+            notes[index];
+
+          letter.showModal();
+        };
+      }
+
+      daysGrid.append(button);
+    }
+  </script>
+</body>
+</html>
