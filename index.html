@@ -382,6 +382,9 @@
     <span class="star">✦</span>
     <h2 id="letter-title"></h2>
     <p class="dialog-message" id="letter-message"></p>
+    <video id="Гацуур мод-video" controls playsinline hidden>
+      <source src="./videos/Гацуур мод.mp4" type="video/mp4">
+    </video>
   </dialog>
 
   <script>
@@ -529,6 +532,9 @@
           document.getElementById("letter-message").textContent =
             notes[index];
 
+          const todayVideo = document.getElementById("Гацуур мод-video");
+          todayVideo.hidden = index !== 4;
+          
           letter.showModal();
         };
       }
