@@ -279,6 +279,23 @@
       line-height: 1.17;
     }
 
+    .poem-photos {
+      display: grid;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .poem-photos img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .poem-photos[hidden] {
+      display: none;
+    }
+
     @media (max-width: 650px) {
       .hero {
         height: max(950px, calc(250px + 63vw));
@@ -382,6 +399,7 @@
     <span class="star">✦</span>
     <h2 id="letter-title"></h2>
     <p class="dialog-message" id="letter-message"></p>
+    <div id="poem-photos" class="poem-photos" hidden></div>
     <video id="Гацуур мод-video" controls playsinline hidden>
       <source src="./videos/Гацуур мод.mp4" type="video/mp4">
     </video>
@@ -399,7 +417,7 @@
       "A tiny reminder: you are deeply loved.",
       "Somehow, every road feels better with you on it.",
       "Keep this moment. It belongs only to us.",
-      "The sky looks softer when I think of you.",
+      "",
       "You are one of my favourite places to return to.",
       "There is so much beauty ahead of us.",
       "A love note, arriving right on time.",
@@ -520,23 +538,41 @@
       `;
 
       if (isOpen) {
-        button.onclick = () => {
-          document.getElementById("letter-day").textContent =
-            index === 44
-              ? "OUR SPECIAL DAY"
-              : `DAY ${String(index + 1).padStart(2, "0")}`;
+      button.onclick = () => {
+        document.getElementById("letter-day").textContent =
+        index === 44
+          ? "OUR SPECIAL DAY"
+          : `DAY ${String(index + 1).padStart(2, "0")}`;
 
-          document.getElementById("letter-title").textContent =
-            index === 44 ? "For us" : "A little note";
+        document.getElementById("letter-title").textContent =
+        index === 44 ? "For us" : "A little note";
 
-          document.getElementById("letter-message").textContent =
-            notes[index];
+        document.getElementById("letter-message").textContent =
+          notes[index];
 
-          const todayVideo = document.getElementById("Гацуур мод-video");
-          todayVideo.hidden = index !== 4;
-          
-          letter.showModal();
-        };
+        const poemPhotos = document.getElementById("poem-photos");
+          poemPhotos.innerHTML = "";
+
+        if (index === 6) {
+          const photos = [
+          "./poems/poem-1.jpg",
+          "./poems/poem-2.jpg"
+          ];
+
+        photos.forEach(src => {
+          const img = document.createElement("img");
+          img.src = src;
+          img.alt = "A poem written for you";
+          poemPhotos.appendChild(img);
+        });
+
+        poemPhotos.hidden = false;
+      } else {
+        poemPhotos.hidden = true;
+      }
+
+      letter.showModal();
+    };
       }
 
       daysGrid.append(button);
