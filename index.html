@@ -960,5 +960,188 @@
     startSky($("sky"));
     startMoon($("moon-canvas"), $("moon-wrap"));
   </script>
+  <style>
+  #fireworks {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+</style>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+  const fireworksCanvas = document.getElementById("fireworks");
+  const fireworksCtx = fireworksCanvas.getContext("2d");
+  let fireworks = [];
+  let particles = [];
+
+  function resizeFireworks() {
+    fireworksCanvas.width = window.innerWidth;
+    fireworksCanvas.height = window.innerHeight;
+  }
+
+  window.addEventListener("resize", resizeFireworks);
+  resizeFireworks();
+
+  function todayInUlaanbaatar() {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Ulaanbaatar",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).formatToParts(new Date());
+
+    const result = {};
+
+    parts.forEach(part => {
+      if (part.type !== "literal") {
+        result[part.type] = Number(part.value);
+      }
+    });
+
+    return result;
+  }
+
+  function fireworksAreActive() {
+    const today = todayInUlaanbaatar();
+    const current = Date.UTC(today.year, today.month - 1, today.day);
+
+    const start = Date.UTC(2026, 11, 1);
+    const end = Date.UTC(2027, 0, 2);
+
+    return current >= start && current <= end;
+  }
+
+  function createFirework(big = false) {
+    const x = Math.random() * fireworksCanvas.width;
+    const y = Math.random() * fireworksCanvas.height * 0.55;
+
+    fireworks.push({
+      x,
+      y,
+      radius: 0,
+      maxRadius: big ? 150 : 90,
+      color: `hsl(${Math.random() * 360}, 100%, 70%)`,
+      speed: big ? 5 : 4
+    });
+  }
+
+  function explode(firework) {
+    const amount = firework.maxRadius > 100 ? 90 : 45;
+
+    for (let i = 0; i < amount; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 5 + 2;
+
+      particles.push({
+        x: firework.x,
+        y: firework.y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 1,
+        color: firework.color,
+        size: Math.random() * 3 + 1
+      });
+    }
+  }
+
+  function drawFireworks() {
+    fireworksCtx.clearRect(
+      0,
+      0,
+      fireworksCanvas.width,
+      fireworksCanvas.height
+    );
+
+    fireworks.forEach((firework, index) => {
+      firework.radius += firework.speed;
+
+      fireworksCtx.beginPath();
+      fireworksCtx.arc(
+        firework.x,
+        firework.y,
+        firework.radius,
+        0,
+        Math.PI * 2
+      );
+      fireworksCtx.strokeStyle = firework.color;
+      fireworksCtx.globalAlpha = 1 - firework.radius / firework.maxRadius;
+      fireworksCtx.stroke();
+
+      if (firework.radius >= firework.maxRadius) {
+        explode(firework);
+        fireworks.splice(index, 1);
+      }
+    });
+
+    particles.forEach((particle, index) => {
+      particle.x += particle.vx;
+      particle.y += particle.vy;
+      particle.vy += 0.04;
+      particle.life -= 0.018;
+
+      fireworksCtx.globalAlpha = Math.max(particle.life, 0);
+      fireworksCtx.fillStyle = particle.color;
+      fireworksCtx.beginPath();
+      fireworksCtx.arc(
+        particle.x,
+        particle.y,
+        particle.size,
+        0,
+        Math.PI * 2
+      );
+      fireworksCtx.fill();
+
+      if (particle.life <= 0) {
+        particles.splice(index, 1);
+      }
+    });
+
+    fireworksCtx.globalAlpha = 1;
+    requestAnimationFrame(drawFireworks);
+  }
+
+  let previousSecond = -1;
+
+  setInterval(() => {
+    if (!fireworksAreActive()) {
+      fireworks = [];
+      particles = [];
+      fireworksCtx.clearRect(
+        0,
+        0,
+        fireworksCanvas.width,
+        fireworksCanvas.height
+      );
+      return;
+    }
+
+    const now = new Date();
+    const second = now.getSeconds();
+    const minute = now.getMinutes();
+    const hour = now.getHours();
+
+    if (second !== previousSecond) {
+      createFirework(false);
+      previousSecond = second;
+    }
+
+    if (second === 0) {
+      createFirework(true);
+    }
+
+    if (minute === 0 && second === 0) {
+      createFirework(true);
+      createFirework(true);
+      createFirework(true);
+    }
+  }, 1000);
+
+  drawFireworks();
+</script>
 </body>
 </html>
